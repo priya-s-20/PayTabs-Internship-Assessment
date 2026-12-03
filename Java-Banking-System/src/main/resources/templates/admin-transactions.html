@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin - Transactions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Super Admin - Transaction Records</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Transaction ID</th>
+                <th>Card Number</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="transaction : ${transactions}">
+                <td th:text="${transaction.transactionId}"></td>
+                <td th:text="${transaction.cardNumber}"></td>
+                <td th:text="${transaction.type}"></td>
+                <td th:text="${transaction.amount}"></td>
+                <td th:text="${transaction.status}"
+                    th:classappend="${transaction.status == 'SUCCESS'} ? 'success' : ''"></td>
+                <td th:text="${transaction.timestamp}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>
